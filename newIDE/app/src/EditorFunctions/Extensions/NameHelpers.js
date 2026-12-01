@@ -37,6 +37,7 @@ const LIFECYCLE_FUNCTION_NAMES: { [FunctionOwner]: Array<string> } = {
     'doStepPreEvents',
     'doStepPostEvents',
     'onDestroy',
+    'onHotReloading',
   ],
   object: [
     'onCreated',

@@ -100,7 +100,9 @@ namespace gdjs {
         }
       }
       // If not redefined, mark by default the hot-reload as failed.
-      return this.applyBehaviorOverriding(diffBehaviorData);
+      const hasSucceeded = this.applyBehaviorOverriding(diffBehaviorData);
+      this.onHotReloading(this.owner.getInstanceContainer());
+      return hasSucceeded;
     }
 
     applyBehaviorOverriding(behaviorOverriding: BehaviorData): boolean {
@@ -256,7 +258,16 @@ namespace gdjs {
      * was hot reloaded, so its position, angle, size can have been changed outside
      * of events.
      */
-    onObjectHotReloaded(): void {}
+    onObjectHotReloaded(): void {
+      this.onHotReloading(this.owner.getInstanceContainer());
+    }
+
+    /**
+     * This method is called when the preview is being hot-reloaded.
+     *
+     * Custom behaviors implement this method with code generated from events.
+     */
+    onHotReloading(instanceContainer: gdjs.RuntimeInstanceContainer) {}
 
     /**
      * Should return `false` if the behavior does not need any lifecycle function to

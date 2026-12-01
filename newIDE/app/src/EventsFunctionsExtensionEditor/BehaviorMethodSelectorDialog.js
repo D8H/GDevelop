@@ -177,6 +177,20 @@ export default function BehaviorMethodSelectorDialog({
                 </Trans>
               }
             />
+            <FunctionListItem
+              functionType={gd.EventsFunction.Action}
+              functionName="onHotReloading"
+              disabled={eventsFunctions.hasEventsFunctionNamed(
+                'onHotReloading'
+              )}
+              onChoose={onChoose}
+              description={
+                <Trans>
+                  Events that will be run when the preview is being
+                  hot-reloaded.
+                </Trans>
+              }
+            />
           </>
         )}
       </List>

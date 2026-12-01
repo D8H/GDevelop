@@ -416,6 +416,7 @@ bool MetadataDeclarationHelper::IsBehaviorLifecycleEventsFunction(
   return functionName == "onCreated" || functionName == "onActivate" ||
          functionName == "onDeActivate" || functionName == "doStepPreEvents" ||
          functionName == "doStepPostEvents" || functionName == "onDestroy" ||
+         functionName == "onHotReloading" ||
          // Compatibility with GD <= 5.0 beta 75
          functionName == "onOwnerRemovedFromScene";
   // end of compatibility code

@@ -1341,6 +1341,7 @@ namespace gdjs {
             );
           }
         }
+        object.notifyBehaviorsObjectHotReloaded();
       });
     }
   }
@@ -1394,6 +1395,7 @@ namespace gdjs {
 
         selectedInstance.setX(Math.round(newX));
         selectedInstance.setY(Math.round(newY));
+        selectedInstance.notifyBehaviorsObjectHotReloaded();
       }
       this._changeHappened = true;
     }
@@ -1447,6 +1449,7 @@ namespace gdjs {
         );
         selectedInstance.setX(newX);
         selectedInstance.setY(newY);
+        selectedInstance.notifyBehaviorsObjectHotReloaded();
       }
       this._changeHappened = true;
     }
@@ -1560,6 +1563,7 @@ namespace gdjs {
         if (is3D(selectedInstance)) {
           selectedInstance.setDepth(Math.round(newDepth));
         }
+        selectedInstance.notifyBehaviorsObjectHotReloaded();
       }
       this._changeHappened = true;
     }
@@ -3433,6 +3437,11 @@ namespace gdjs {
               .map((object) => this.getInstanceDataFromRuntimeObject(object))
               .filter(isDefined)
           : [];
+      if (options && options.hasSelectedObjectBeenModified) {
+        for (const object of this._selection.getSelectedObjects()) {
+          object.notifyBehaviorsObjectHotReloaded();
+        }
+      }
 
       const addedInstances =
         options && options.addedObjects
@@ -4181,6 +4190,7 @@ namespace gdjs {
               );
             }
             runtimeObject.extraInitializationFromInitialInstance(instance);
+            runtimeObject.notifyBehaviorsObjectHotReloaded();
             gdjs.RuntimeObject.applyInGameEditorMinimumOpacity(runtimeObject);
           }
         });

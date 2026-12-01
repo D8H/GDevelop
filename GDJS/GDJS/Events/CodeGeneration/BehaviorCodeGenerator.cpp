@@ -210,6 +210,7 @@ CODE_NAMESPACE.RUNTIME_BEHAVIOR_CLASSNAME = class RUNTIME_BEHAVIOR_CLASSNAME ext
   applyBehaviorOverriding(behaviorOverriding) {
     UPDATE_FROM_BEHAVIOR_DATA_CODE
 
+    this.onHotReloading(this._runtimeScene);
     return true;
   }
 
